@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>موقعي الشخصي</title>
+    <style>
+        body {
+            background-color: black;
+            color: yellow;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            margin-bottom: 30px;
+        }
+
+        nav button {
+            background-color: yellow;
+            color: black;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مأب عيسى على محمد</h1>
+    <p>طالب في جامعة الجزيرة - تخصص تصميم مواقع إلكترونية</p>
+
+    <nav>
+        <button onclick="showSection('home')">الرئيسية</button>
+        <button onclick="showSection('works')">أعمالي</button>
+        <button onclick="showSection('contact')">اتصل بي</button>
+        <button onclick="showSection('cylinder')">حجم الأسطوانة</button>
+        <button onclick="showSection('circle')">نصف قطر الدائرة</button>
+    </nav>
+
+    <!-- الرئيسية -->
+    <section id="home" class="active">
+        <h2>مرحباً بكم في موقعي 🌟</h2>
+        <p>أهلاً وسهلاً! استعرض أقسامي المختلفة من خلال الأزرار أعلاه.</p>
+    </section>
+
+    <!-- أعمالي -->
+    <section id="works">
+        <h2>أعمالي</h2>
+        <p>بعض من مشاريعي في تصميم الويب:</p>
+        <ul>
+            <li>موقع لحساب المساحات</li>
+            <li>موقع تعليمي بلغة HTML وCSS</li>
+            <li>نموذج صفحة تواصل</li>
+        </ul>
+    </section>
+
+    <!-- اتصل بي -->
+    <section id="contact">
+        <h2>اتصل بي</h2>
+        <p>البريد الإلكتروني: example@email.com</p>
+        <p>رقم الهاتف: 0912345678</p>
+        <p>أو راسلني عبر الواتساب.</p>
+    </section>
+
+    <!-- حساب حجم الأسطوانة -->
+    <section id="cylinder">
+        <h2>حساب حجم الأسطوانة</h2>
+        <label>نصف القطر (سم):</label><br>
+        <input type="number" id="r"><br>
+        <label>الارتفاع (سم):</label><br>
+        <input type="number" id="h"><br>
+        <button onclick="calcCylinder()">احسب</button>
+        <p id="result1">النتيجة ستظهر هنا</p>
+    </section>
+
+    <!-- حساب نصف قطر الدائرة -->
+    <section id="circle">
+        <h2>حساب نصف قطر دائرة من المساحة</h2>
+        <label>المساحة (سم²):</label><br>
+        <input type="number" id="area"><br>
+        <button onclick="calcRadius()">احسب</button>
+        <p id="result2">النتيجة ستظهر هنا</p>
+    </section>
+
+    <script>
+        function showSection(id) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function calcCylinder() {
+            let r = parseFloat(document.getElementById('r').value);
+            let h = parseFloat(document.getElementById('h').value);
+            if (isNaN(r) || isNaN(h)) {
+                document.getElementById('result1').innerText = 'يرجى إدخال أرقام صحيحة.';
+            } else {
+                let v = Math.PI * r * r * h;
+                document.getElementById('result1').innerText = 'الحجم = ' + v.toFixed(2) + ' سم³';
+            }
+        }
+
+        function calcRadius() {
+            let area = parseFloat(document.getElementById('area').value);
+            if (isNaN(area) || area <= 0) {
+                document.getElementById('result2').innerText = 'يرجى إدخال مساحة صحيحة.';
+            } else {
+                let radius = Math.sqrt(area / Math.PI);
+                document.getElementById('result2').innerText = 'نصف القطر = ' + radius.toFixed(2) + ' سم';
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+
